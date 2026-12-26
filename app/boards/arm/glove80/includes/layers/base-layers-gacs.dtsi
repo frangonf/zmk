@@ -1,0 +1,11 @@
+        layer_QWERTY_GACS {
+            bindings = <
+                &trans &trans &trans &trans &trans                         &trans &trans &trans &trans &trans
+                &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
+                &trans &trans &trans &kp E  &trans &trans           &trans &trans &kp I  &trans &trans &trans
+                &trans &LeftPinky(A, LAYER_QWERTY_GACS) &LeftRingy(S, LAYER_QWERTY_GACS) &LeftMiddy(D, LAYER_QWERTY_GACS) &LeftIndex(F, LAYER_QWERTY_GACS) &trans
+                &trans &RightIndex(J, LAYER_QWERTY_GACS) &RightMiddy(K, LAYER_QWERTY_GACS) &RightRingy(L, LAYER_QWERTY_GACS) &RightPinky(SEMI, LAYER_QWERTY_GACS) &trans
+                &mo LAYER_Lower_GACS &trans &trans &kp C &trans &trans   &thumb LAYER_Function_GACS ESC &trans &trans   &trans &trans &trans   &trans &trans &kp COMMA &trans &trans &mo LAYER_Lower_GACS
+                &trans &trans &trans &trans &trans   &thumb LAYER_Cursor_GACS BACKSPACE &thumb LAYER_Number_GACS DELETE &trans   &trans &trans &space LAYER_Symbol_GACS SPACE   &trans &trans &trans &trans &trans
+            >;
+        };
