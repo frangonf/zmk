@@ -28,6 +28,9 @@ CONFIG_BT_DIS_MODEL="Glove80"
 # Use higher radio transmit power
 CONFIG_BT_CTLR_TX_PWR_PLUS_8=y
 
+# MoErgo's Apple M4 workaround. The left controller handles both BLE links.
+CONFIG_BT_CTLR_PHY_2M=n
+
 # Work-around for Windows bug with battery notifications
 CONFIG_BT_GATT_ENFORCE_SUBSCRIPTION=n
 
