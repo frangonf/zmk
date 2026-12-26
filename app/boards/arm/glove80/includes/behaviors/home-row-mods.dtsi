@@ -48,7 +48,7 @@ behaviors {
   // ENFORCE_BILATERAL cancels out single-handed home row mods activation by
   // releasing any currently pressed mods and replacing them with plain taps.
   //
-  // ENFORCE_BILATERAL_LINUX does the same for Linux layers (32-38).
+  // ENFORCE_BILATERAL_LINUX does the same for Linux QWERTY.
   //
   // NOTE: You may still encounter "flashing mods" where an operating system
   // action is triggered by the release of mods, such as LGUI which launches
@@ -82,14 +82,8 @@ behaviors {
   //     MiddyExtendUp(I, 0)          // for the 'i' key on layer 0
   //     MiddyExtendDown(COMMA, 0)    // for the ',' key on layer 0
   //
-  // Layer behavior (0-6 only):
-  //   - Layer 0: Uses bilateral enforcement if ENFORCE_BILATERAL is defined
-  //   - Layers 1-6: Always non-bilateral (allows easier access on other layers)
-  //   - Finger layers (8-15): Not supported - use standard home row mods instead
-  //
-  // IMPORTANT: This feature is designed for macOS layers (0-6) where
-  // MACOS_USE_GACS is not defined (i.e., using CAGS order with swapped
-  // Ctrl and Cmd). It will not work correctly on Linux layers (32-63).
+  // Extended Ctrl keys are for macOS QWERTY in CAGS order.
+  // They use bilateral enforcement when ENFORCE_BILATERAL is defined.
   //
   //#define MACOS_CAGS_EXTEND
 
@@ -701,21 +695,15 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define LeftPinky(key, layer_index) LeftPinky_unroll(layer_index) (key)
-  #define LeftPinky_unroll(layer_index) LeftPinky_concat(LeftPinky_layer, layer_index)
-  #define LeftPinky_concat(prefix, layer_index) prefix ## layer_index
+  // Paste the symbolic base name before it expands to a numeric layer ID.
+  #define LeftPinky(key, layer) LeftPinky_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define left_pinky_layer0_variant left_pinky_bilateral
   #else
     #define left_pinky_layer0_variant left_pinky
   #endif
-  #define LeftPinky_layer0(key) left_pinky_layer0_variant LEFT_PINKY_MOD key
-  #define LeftPinky_layer1(key) left_pinky LEFT_PINKY_MOD key
-  #define LeftPinky_layer2(key) left_pinky LEFT_PINKY_MOD key
-  #define LeftPinky_layer3(key) left_pinky LEFT_PINKY_MOD key
-  #define LeftPinky_layer4(key) left_pinky LEFT_PINKY_MOD key
-  #define LeftPinky_layer5(key) left_pinky LEFT_PINKY_MOD key
-  #define LeftPinky_layer6(key) left_pinky LEFT_PINKY_MOD key
+  #define LeftPinky_LAYER_QWERTY(key) left_pinky_layer0_variant LEFT_PINKY_MOD key
+  #define LeftPinky_LAYER_QWERTY_Linux(key) left_pinky_linux_variant LINUX_PINKY_MOD key
   #ifndef RIGHT_PINKY_HOLDING_TYPE
   #define RIGHT_PINKY_HOLDING_TYPE PINKY_HOLDING_TYPE
   #endif
@@ -797,21 +785,14 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define RightPinky(key, layer_index) RightPinky_unroll(layer_index) (key)
-  #define RightPinky_unroll(layer_index) RightPinky_concat(RightPinky_layer, layer_index)
-  #define RightPinky_concat(prefix, layer_index) prefix ## layer_index
+  #define RightPinky(key, layer) RightPinky_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define right_pinky_layer0_variant right_pinky_bilateral
   #else
     #define right_pinky_layer0_variant right_pinky
   #endif
-  #define RightPinky_layer0(key) right_pinky_layer0_variant RIGHT_PINKY_MOD key
-  #define RightPinky_layer1(key) right_pinky RIGHT_PINKY_MOD key
-  #define RightPinky_layer2(key) right_pinky RIGHT_PINKY_MOD key
-  #define RightPinky_layer3(key) right_pinky RIGHT_PINKY_MOD key
-  #define RightPinky_layer4(key) right_pinky RIGHT_PINKY_MOD key
-  #define RightPinky_layer5(key) right_pinky RIGHT_PINKY_MOD key
-  #define RightPinky_layer6(key) right_pinky RIGHT_PINKY_MOD key
+  #define RightPinky_LAYER_QWERTY(key) right_pinky_layer0_variant RIGHT_PINKY_MOD key
+  #define RightPinky_LAYER_QWERTY_Linux(key) right_pinky_linux_variant LINUX_PINKY_MOD key
   #ifndef LEFT_RINGY_HOLDING_TYPE
   #define LEFT_RINGY_HOLDING_TYPE RINGY_HOLDING_TYPE
   #endif
@@ -893,21 +874,14 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define LeftRingy(key, layer_index) LeftRingy_unroll(layer_index) (key)
-  #define LeftRingy_unroll(layer_index) LeftRingy_concat(LeftRingy_layer, layer_index)
-  #define LeftRingy_concat(prefix, layer_index) prefix ## layer_index
+  #define LeftRingy(key, layer) LeftRingy_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define left_ringy_layer0_variant left_ringy_bilateral
   #else
     #define left_ringy_layer0_variant left_ringy
   #endif
-  #define LeftRingy_layer0(key) left_ringy_layer0_variant LEFT_RINGY_MOD key
-  #define LeftRingy_layer1(key) left_ringy LEFT_RINGY_MOD key
-  #define LeftRingy_layer2(key) left_ringy LEFT_RINGY_MOD key
-  #define LeftRingy_layer3(key) left_ringy LEFT_RINGY_MOD key
-  #define LeftRingy_layer4(key) left_ringy LEFT_RINGY_MOD key
-  #define LeftRingy_layer5(key) left_ringy LEFT_RINGY_MOD key
-  #define LeftRingy_layer6(key) left_ringy LEFT_RINGY_MOD key
+  #define LeftRingy_LAYER_QWERTY(key) left_ringy_layer0_variant LEFT_RINGY_MOD key
+  #define LeftRingy_LAYER_QWERTY_Linux(key) left_ringy_linux_variant LINUX_RINGY_MOD key
   #ifndef RIGHT_RINGY_HOLDING_TYPE
   #define RIGHT_RINGY_HOLDING_TYPE RINGY_HOLDING_TYPE
   #endif
@@ -989,21 +963,14 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define RightRingy(key, layer_index) RightRingy_unroll(layer_index) (key)
-  #define RightRingy_unroll(layer_index) RightRingy_concat(RightRingy_layer, layer_index)
-  #define RightRingy_concat(prefix, layer_index) prefix ## layer_index
+  #define RightRingy(key, layer) RightRingy_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define right_ringy_layer0_variant right_ringy_bilateral
   #else
     #define right_ringy_layer0_variant right_ringy
   #endif
-  #define RightRingy_layer0(key) right_ringy_layer0_variant RIGHT_RINGY_MOD key
-  #define RightRingy_layer1(key) right_ringy RIGHT_RINGY_MOD key
-  #define RightRingy_layer2(key) right_ringy RIGHT_RINGY_MOD key
-  #define RightRingy_layer3(key) right_ringy RIGHT_RINGY_MOD key
-  #define RightRingy_layer4(key) right_ringy RIGHT_RINGY_MOD key
-  #define RightRingy_layer5(key) right_ringy RIGHT_RINGY_MOD key
-  #define RightRingy_layer6(key) right_ringy RIGHT_RINGY_MOD key
+  #define RightRingy_LAYER_QWERTY(key) right_ringy_layer0_variant RIGHT_RINGY_MOD key
+  #define RightRingy_LAYER_QWERTY_Linux(key) right_ringy_linux_variant LINUX_RINGY_MOD key
 
   // Extended Ctrl positions for MACOS_CAGS_EXTEND exception
   // When MACOS_CAGS_EXTEND is enabled, Cmd keys (D and K) need to recognize
@@ -1099,21 +1066,14 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define LeftMiddy(key, layer_index) LeftMiddy_unroll(layer_index) (key)
-  #define LeftMiddy_unroll(layer_index) LeftMiddy_concat(LeftMiddy_layer, layer_index)
-  #define LeftMiddy_concat(prefix, layer_index) prefix ## layer_index
+  #define LeftMiddy(key, layer) LeftMiddy_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define left_middy_layer0_variant left_middy_bilateral
   #else
     #define left_middy_layer0_variant left_middy
   #endif
-  #define LeftMiddy_layer0(key) left_middy_layer0_variant LEFT_MIDDY_MOD key
-  #define LeftMiddy_layer1(key) left_middy LEFT_MIDDY_MOD key
-  #define LeftMiddy_layer2(key) left_middy LEFT_MIDDY_MOD key
-  #define LeftMiddy_layer3(key) left_middy LEFT_MIDDY_MOD key
-  #define LeftMiddy_layer4(key) left_middy LEFT_MIDDY_MOD key
-  #define LeftMiddy_layer5(key) left_middy LEFT_MIDDY_MOD key
-  #define LeftMiddy_layer6(key) left_middy LEFT_MIDDY_MOD key
+  #define LeftMiddy_LAYER_QWERTY(key) left_middy_layer0_variant LEFT_MIDDY_MOD key
+  #define LeftMiddy_LAYER_QWERTY_Linux(key) left_middy_linux_variant LINUX_MIDDY_MOD key
   #ifndef RIGHT_MIDDY_HOLDING_TYPE
   #define RIGHT_MIDDY_HOLDING_TYPE MIDDY_HOLDING_TYPE
   #endif
@@ -1195,21 +1155,14 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define RightMiddy(key, layer_index) RightMiddy_unroll(layer_index) (key)
-  #define RightMiddy_unroll(layer_index) RightMiddy_concat(RightMiddy_layer, layer_index)
-  #define RightMiddy_concat(prefix, layer_index) prefix ## layer_index
+  #define RightMiddy(key, layer) RightMiddy_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define right_middy_layer0_variant right_middy_bilateral
   #else
     #define right_middy_layer0_variant right_middy
   #endif
-  #define RightMiddy_layer0(key) right_middy_layer0_variant RIGHT_MIDDY_MOD key
-  #define RightMiddy_layer1(key) right_middy RIGHT_MIDDY_MOD key
-  #define RightMiddy_layer2(key) right_middy RIGHT_MIDDY_MOD key
-  #define RightMiddy_layer3(key) right_middy RIGHT_MIDDY_MOD key
-  #define RightMiddy_layer4(key) right_middy RIGHT_MIDDY_MOD key
-  #define RightMiddy_layer5(key) right_middy RIGHT_MIDDY_MOD key
-  #define RightMiddy_layer6(key) right_middy RIGHT_MIDDY_MOD key
+  #define RightMiddy_LAYER_QWERTY(key) right_middy_layer0_variant RIGHT_MIDDY_MOD key
+  #define RightMiddy_LAYER_QWERTY_Linux(key) right_middy_linux_variant LINUX_MIDDY_MOD key
   #ifndef LEFT_INDEX_HOLDING_TYPE
   #define LEFT_INDEX_HOLDING_TYPE INDEX_HOLDING_TYPE
   #endif
@@ -1291,21 +1244,14 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define LeftIndex(key, layer_index) LeftIndex_unroll(layer_index) (key)
-  #define LeftIndex_unroll(layer_index) LeftIndex_concat(LeftIndex_layer, layer_index)
-  #define LeftIndex_concat(prefix, layer_index) prefix ## layer_index
+  #define LeftIndex(key, layer) LeftIndex_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define left_index_layer0_variant left_index_bilateral
   #else
     #define left_index_layer0_variant left_index
   #endif
-  #define LeftIndex_layer0(key) left_index_layer0_variant LEFT_INDEX_MOD key
-  #define LeftIndex_layer1(key) left_index LEFT_INDEX_MOD key
-  #define LeftIndex_layer2(key) left_index LEFT_INDEX_MOD key
-  #define LeftIndex_layer3(key) left_index LEFT_INDEX_MOD key
-  #define LeftIndex_layer4(key) left_index LEFT_INDEX_MOD key
-  #define LeftIndex_layer5(key) left_index LEFT_INDEX_MOD key
-  #define LeftIndex_layer6(key) left_index LEFT_INDEX_MOD key
+  #define LeftIndex_LAYER_QWERTY(key) left_index_layer0_variant LEFT_INDEX_MOD key
+  #define LeftIndex_LAYER_QWERTY_Linux(key) left_index_linux_variant LINUX_INDEX_MOD key
   #ifndef RIGHT_INDEX_HOLDING_TYPE
   #define RIGHT_INDEX_HOLDING_TYPE INDEX_HOLDING_TYPE
   #endif
@@ -1387,21 +1333,14 @@ behaviors {
       , <&macro_tap &kp MACRO_PLACEHOLDER>
       ;
   };
-  #define RightIndex(key, layer_index) RightIndex_unroll(layer_index) (key)
-  #define RightIndex_unroll(layer_index) RightIndex_concat(RightIndex_layer, layer_index)
-  #define RightIndex_concat(prefix, layer_index) prefix ## layer_index
+  #define RightIndex(key, layer) RightIndex_##layer(key)
   #ifdef ENFORCE_BILATERAL
     #define right_index_layer0_variant right_index_bilateral
   #else
     #define right_index_layer0_variant right_index
   #endif
-  #define RightIndex_layer0(key) right_index_layer0_variant RIGHT_INDEX_MOD key
-  #define RightIndex_layer1(key) right_index RIGHT_INDEX_MOD key
-  #define RightIndex_layer2(key) right_index RIGHT_INDEX_MOD key
-  #define RightIndex_layer3(key) right_index RIGHT_INDEX_MOD key
-  #define RightIndex_layer4(key) right_index RIGHT_INDEX_MOD key
-  #define RightIndex_layer5(key) right_index RIGHT_INDEX_MOD key
-  #define RightIndex_layer6(key) right_index RIGHT_INDEX_MOD key
+  #define RightIndex_LAYER_QWERTY(key) right_index_layer0_variant RIGHT_INDEX_MOD key
+  #define RightIndex_LAYER_QWERTY_Linux(key) right_index_linux_variant LINUX_INDEX_MOD key
 
   //
   // macOS Extended CAGS Home Row Mods (MACOS_CAGS_EXTEND)
@@ -1539,82 +1478,41 @@ behaviors {
         ;
     };
 
-    // Macros for extended Ctrl keys on macOS layers (0-6)
-    // Following the same pattern as standard home row mods:
-    // - Layer 0 uses bilateral enforcement (if ENFORCE_BILATERAL is defined)
-    // - Layers 1-6 always use non-bilateral variant
-
     // MiddyExtendUp - for upper row (i in QWERTY, position 30)
     // RIGHT hand extended Ctrl uses bilateral behavior with Cmd exceptions
-    #define MiddyExtendUp(key, layer_index) MiddyExtendUp_unroll(layer_index) (key)
-    #define MiddyExtendUp_unroll(layer_index) MiddyExtendUp_concat(MiddyExtendUp_layer, layer_index)
-    #define MiddyExtendUp_concat(prefix, layer_index) prefix ## layer_index
     #ifdef ENFORCE_BILATERAL
       #define middy_extend_up_layer0_variant middy_extend_ctrl_bilateral
     #else
       #define middy_extend_up_layer0_variant middy_extend_ctrl
     #endif
-    #define MiddyExtendUp_layer0(key) middy_extend_up_layer0_variant LCTL key
-    #define MiddyExtendUp_layer1(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendUp_layer2(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendUp_layer3(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendUp_layer4(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendUp_layer5(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendUp_layer6(key) middy_extend_ctrl LCTL key
+    #define MiddyExtendUp(key, layer) middy_extend_up_layer0_variant LCTL key
 
     // MiddyExtendDown - for lower row (, in QWERTY, position 60)
     // RIGHT hand extended Ctrl uses bilateral behavior with Cmd exceptions
-    #define MiddyExtendDown(key, layer_index) MiddyExtendDown_unroll(layer_index) (key)
-    #define MiddyExtendDown_unroll(layer_index) MiddyExtendDown_concat(MiddyExtendDown_layer, layer_index)
-    #define MiddyExtendDown_concat(prefix, layer_index) prefix ## layer_index
     #ifdef ENFORCE_BILATERAL
       #define middy_extend_down_layer0_variant middy_extend_ctrl_bilateral
     #else
       #define middy_extend_down_layer0_variant middy_extend_ctrl
     #endif
-    #define MiddyExtendDown_layer0(key) middy_extend_down_layer0_variant LCTL key
-    #define MiddyExtendDown_layer1(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendDown_layer2(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendDown_layer3(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendDown_layer4(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendDown_layer5(key) middy_extend_ctrl LCTL key
-    #define MiddyExtendDown_layer6(key) middy_extend_ctrl LCTL key
+    #define MiddyExtendDown(key, layer) middy_extend_down_layer0_variant LCTL key
 
     // LeftMiddyExtendUp - LEFT HAND for upper row (e in QWERTY, position 25)
     // LEFT hand extended Ctrl uses bilateral behavior with Cmd exceptions
-    #define LeftMiddyExtendUp(key, layer_index) LeftMiddyExtendUp_unroll(layer_index) (key)
-    #define LeftMiddyExtendUp_unroll(layer_index) LeftMiddyExtendUp_concat(LeftMiddyExtendUp_layer, layer_index)
-    #define LeftMiddyExtendUp_concat(prefix, layer_index) prefix ## layer_index
     #ifdef ENFORCE_BILATERAL
       #define left_middy_extend_up_layer0_variant middy_extend_ctrl_bilateral_left
     #else
       #define left_middy_extend_up_layer0_variant middy_extend_ctrl_left
     #endif
-    #define LeftMiddyExtendUp_layer0(key) left_middy_extend_up_layer0_variant LCTL key
-    #define LeftMiddyExtendUp_layer1(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendUp_layer2(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendUp_layer3(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendUp_layer4(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendUp_layer5(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendUp_layer6(key) middy_extend_ctrl_left LCTL key
+    #define LeftMiddyExtendUp(key, layer) left_middy_extend_up_layer0_variant LCTL key
 
     // LeftMiddyExtendDown - LEFT HAND for lower row (c in QWERTY, position 49)
     // LEFT hand extended Ctrl uses bilateral behavior with Cmd exceptions
-    #define LeftMiddyExtendDown(key, layer_index) LeftMiddyExtendDown_unroll(layer_index) (key)
-    #define LeftMiddyExtendDown_unroll(layer_index) LeftMiddyExtendDown_concat(LeftMiddyExtendDown_layer, layer_index)
-    #define LeftMiddyExtendDown_concat(prefix, layer_index) prefix ## layer_index
     #ifdef ENFORCE_BILATERAL
       #define left_middy_extend_down_layer0_variant middy_extend_ctrl_bilateral_left
     #else
       #define left_middy_extend_down_layer0_variant middy_extend_ctrl_left
     #endif
-    #define LeftMiddyExtendDown_layer0(key) left_middy_extend_down_layer0_variant LCTL key
-    #define LeftMiddyExtendDown_layer1(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendDown_layer2(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendDown_layer3(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendDown_layer4(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendDown_layer5(key) middy_extend_ctrl_left LCTL key
-    #define LeftMiddyExtendDown_layer6(key) middy_extend_ctrl_left LCTL key
+    #define LeftMiddyExtendDown(key, layer) left_middy_extend_down_layer0_variant LCTL key
   #endif // MACOS_CAGS_EXTEND
 
   // Fallback macros when MACOS_CAGS_EXTEND is NOT defined
@@ -1627,7 +1525,7 @@ behaviors {
   #endif
 
   //
-  // Linux layers (32-63) - Use Linux modifiers (GACS: Super, Alt, Ctrl, Shift)
+  // Linux QWERTY uses Linux modifiers (GACS: Super, Alt, Ctrl, Shift)
   // Unlike macOS which swaps Ctrl and Super/GUI
   //
   #define LINUX_PINKY_MOD LGUI    // Super/Win key for Linux
@@ -1637,7 +1535,7 @@ behaviors {
 
   //
   // Linux-specific bilateral enforcement behaviors
-  // These activate Linux finger layers (40-47) instead of macOS finger layers (8-15)
+  // These activate the corresponding Linux finger layers.
   //
 
   // LeftPinky Linux bilateral behaviors
@@ -2060,286 +1958,6 @@ behaviors {
     #define left_index_linux_variant left_index
     #define right_index_linux_variant right_index
   #endif
-
-  // Linux layer definitions for LeftPinky (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define LeftPinky_layer32(key) left_pinky_linux_variant LINUX_PINKY_MOD key
-  #define LeftPinky_layer33(key) left_pinky_linux_variant LINUX_PINKY_MOD key
-  #define LeftPinky_layer34(key) left_pinky_linux_variant LINUX_PINKY_MOD key
-  #define LeftPinky_layer35(key) left_pinky_linux_variant LINUX_PINKY_MOD key
-  #define LeftPinky_layer36(key) left_pinky_linux_variant LINUX_PINKY_MOD key
-  #define LeftPinky_layer37(key) left_pinky_linux_variant LINUX_PINKY_MOD key
-  #define LeftPinky_layer38(key) left_pinky_linux_variant LINUX_PINKY_MOD key
-  #define LeftPinky_layer39(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer40(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer41(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer42(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer43(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer44(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer45(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer46(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer47(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer48(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer49(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer50(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer51(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer52(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer53(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer54(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer55(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer56(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer57(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer58(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer59(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer60(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer61(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer62(key) left_pinky LINUX_PINKY_MOD key
-  #define LeftPinky_layer63(key) left_pinky LINUX_PINKY_MOD key
-
-  // Linux layer definitions for RightPinky (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define RightPinky_layer32(key) right_pinky_linux_variant LINUX_PINKY_MOD key
-  #define RightPinky_layer33(key) right_pinky_linux_variant LINUX_PINKY_MOD key
-  #define RightPinky_layer34(key) right_pinky_linux_variant LINUX_PINKY_MOD key
-  #define RightPinky_layer35(key) right_pinky_linux_variant LINUX_PINKY_MOD key
-  #define RightPinky_layer36(key) right_pinky_linux_variant LINUX_PINKY_MOD key
-  #define RightPinky_layer37(key) right_pinky_linux_variant LINUX_PINKY_MOD key
-  #define RightPinky_layer38(key) right_pinky_linux_variant LINUX_PINKY_MOD key
-  #define RightPinky_layer39(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer40(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer41(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer42(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer43(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer44(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer45(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer46(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer47(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer48(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer49(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer50(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer51(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer52(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer53(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer54(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer55(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer56(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer57(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer58(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer59(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer60(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer61(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer62(key) right_pinky LINUX_PINKY_MOD key
-  #define RightPinky_layer63(key) right_pinky LINUX_PINKY_MOD key
-
-  // Linux layer definitions for LeftRingy (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define LeftRingy_layer32(key) left_ringy_linux_variant LINUX_RINGY_MOD key
-  #define LeftRingy_layer33(key) left_ringy_linux_variant LINUX_RINGY_MOD key
-  #define LeftRingy_layer34(key) left_ringy_linux_variant LINUX_RINGY_MOD key
-  #define LeftRingy_layer35(key) left_ringy_linux_variant LINUX_RINGY_MOD key
-  #define LeftRingy_layer36(key) left_ringy_linux_variant LINUX_RINGY_MOD key
-  #define LeftRingy_layer37(key) left_ringy_linux_variant LINUX_RINGY_MOD key
-  #define LeftRingy_layer38(key) left_ringy_linux_variant LINUX_RINGY_MOD key
-  #define LeftRingy_layer39(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer40(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer41(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer42(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer43(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer44(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer45(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer46(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer47(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer48(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer49(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer50(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer51(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer52(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer53(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer54(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer55(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer56(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer57(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer58(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer59(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer60(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer61(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer62(key) left_ringy LINUX_RINGY_MOD key
-  #define LeftRingy_layer63(key) left_ringy LINUX_RINGY_MOD key
-
-  // Linux layer definitions for RightRingy (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define RightRingy_layer32(key) right_ringy_linux_variant LINUX_RINGY_MOD key
-  #define RightRingy_layer33(key) right_ringy_linux_variant LINUX_RINGY_MOD key
-  #define RightRingy_layer34(key) right_ringy_linux_variant LINUX_RINGY_MOD key
-  #define RightRingy_layer35(key) right_ringy_linux_variant LINUX_RINGY_MOD key
-  #define RightRingy_layer36(key) right_ringy_linux_variant LINUX_RINGY_MOD key
-  #define RightRingy_layer37(key) right_ringy_linux_variant LINUX_RINGY_MOD key
-  #define RightRingy_layer38(key) right_ringy_linux_variant LINUX_RINGY_MOD key
-  #define RightRingy_layer39(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer40(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer41(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer42(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer43(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer44(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer45(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer46(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer47(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer48(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer49(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer50(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer51(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer52(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer53(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer54(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer55(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer56(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer57(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer58(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer59(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer60(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer61(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer62(key) right_ringy LINUX_RINGY_MOD key
-  #define RightRingy_layer63(key) right_ringy LINUX_RINGY_MOD key
-
-  // Linux layer definitions for LeftMiddy (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define LeftMiddy_layer32(key) left_middy_linux_variant LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer33(key) left_middy_linux_variant LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer34(key) left_middy_linux_variant LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer35(key) left_middy_linux_variant LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer36(key) left_middy_linux_variant LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer37(key) left_middy_linux_variant LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer38(key) left_middy_linux_variant LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer39(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer40(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer41(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer42(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer43(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer44(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer45(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer46(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer47(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer48(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer49(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer50(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer51(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer52(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer53(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer54(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer55(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer56(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer57(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer58(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer59(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer60(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer61(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer62(key) left_middy LINUX_MIDDY_MOD key
-  #define LeftMiddy_layer63(key) left_middy LINUX_MIDDY_MOD key
-
-  // Linux layer definitions for RightMiddy (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define RightMiddy_layer32(key) right_middy_linux_variant LINUX_MIDDY_MOD key
-  #define RightMiddy_layer33(key) right_middy_linux_variant LINUX_MIDDY_MOD key
-  #define RightMiddy_layer34(key) right_middy_linux_variant LINUX_MIDDY_MOD key
-  #define RightMiddy_layer35(key) right_middy_linux_variant LINUX_MIDDY_MOD key
-  #define RightMiddy_layer36(key) right_middy_linux_variant LINUX_MIDDY_MOD key
-  #define RightMiddy_layer37(key) right_middy_linux_variant LINUX_MIDDY_MOD key
-  #define RightMiddy_layer38(key) right_middy_linux_variant LINUX_MIDDY_MOD key
-  #define RightMiddy_layer39(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer40(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer41(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer42(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer43(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer44(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer45(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer46(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer47(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer48(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer49(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer50(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer51(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer52(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer53(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer54(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer55(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer56(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer57(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer58(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer59(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer60(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer61(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer62(key) right_middy LINUX_MIDDY_MOD key
-  #define RightMiddy_layer63(key) right_middy LINUX_MIDDY_MOD key
-
-  // Linux layer definitions for LeftIndex (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define LeftIndex_layer32(key) left_index_linux_variant LINUX_INDEX_MOD key
-  #define LeftIndex_layer33(key) left_index_linux_variant LINUX_INDEX_MOD key
-  #define LeftIndex_layer34(key) left_index_linux_variant LINUX_INDEX_MOD key
-  #define LeftIndex_layer35(key) left_index_linux_variant LINUX_INDEX_MOD key
-  #define LeftIndex_layer36(key) left_index_linux_variant LINUX_INDEX_MOD key
-  #define LeftIndex_layer37(key) left_index_linux_variant LINUX_INDEX_MOD key
-  #define LeftIndex_layer38(key) left_index_linux_variant LINUX_INDEX_MOD key
-  #define LeftIndex_layer39(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer40(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer41(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer42(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer43(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer44(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer45(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer46(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer47(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer48(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer49(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer50(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer51(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer52(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer53(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer54(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer55(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer56(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer57(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer58(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer59(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer60(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer61(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer62(key) left_index LINUX_INDEX_MOD key
-  #define LeftIndex_layer63(key) left_index LINUX_INDEX_MOD key
-
-  // Linux layer definitions for RightIndex (layers 32-63)
-  // Linux base layers (32-38) use conditional bilateral enforcement
-  #define RightIndex_layer32(key) right_index_linux_variant LINUX_INDEX_MOD key
-  #define RightIndex_layer33(key) right_index_linux_variant LINUX_INDEX_MOD key
-  #define RightIndex_layer34(key) right_index_linux_variant LINUX_INDEX_MOD key
-  #define RightIndex_layer35(key) right_index_linux_variant LINUX_INDEX_MOD key
-  #define RightIndex_layer36(key) right_index_linux_variant LINUX_INDEX_MOD key
-  #define RightIndex_layer37(key) right_index_linux_variant LINUX_INDEX_MOD key
-  #define RightIndex_layer38(key) right_index_linux_variant LINUX_INDEX_MOD key
-  #define RightIndex_layer39(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer40(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer41(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer42(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer43(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer44(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer45(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer46(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer47(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer48(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer49(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer50(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer51(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer52(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer53(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer54(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer55(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer56(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer57(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer58(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer59(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer60(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer61(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer62(key) right_index LINUX_INDEX_MOD key
-  #define RightIndex_layer63(key) right_index LINUX_INDEX_MOD key
 
   #ifndef LEFT_RINGY_PINKY_HOLDING_TYPE
   #define LEFT_RINGY_PINKY_HOLDING_TYPE LEFT_RINGY_CHORD_HOLDING_TYPE

@@ -5,6 +5,7 @@
 / {
     behaviors {
         ZMK_TD_LAYER(lower, LAYER_Lower)
+        ZMK_TD_LAYER(lower_linux, LAYER_Lower_Linux)
     };
 };
 

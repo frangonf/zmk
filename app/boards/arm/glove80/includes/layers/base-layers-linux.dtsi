@@ -1,10 +1,4 @@
-/*
- * Linux Base Layers (Layer 32)
- *
- * This file contains Linux-specific versions of the base keyboard layout.
- * This is a duplicate of layer 0 but exists in the layer 32 range
- * to allow seamless switching between macOS and Linux configurations.
- */
+/* Linux QWERTY base layer */
 
         layer_QWERTY_Linux {
             bindings = <

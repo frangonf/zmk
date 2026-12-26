@@ -33,7 +33,7 @@
 )
 
 /* Automatically generated layer name #define */
-/* macOS layers (0-23) */
+/* macOS layers (0-24) */
 #define LAYER_QWERTY 0
 #define LAYER_Typing 1
 #define LAYER_LeftPinky 2
@@ -60,7 +60,7 @@
 #define LAYER_Lower 23
 #define LAYER_Magic 24
 
-/* Linux layers (25-48) */
+/* Linux layers (25-49) */
 #define LAYER_QWERTY_Linux 25
 #define LAYER_Typing_Linux 26
 #define LAYER_LeftPinky_Linux 27
