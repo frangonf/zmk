@@ -234,7 +234,7 @@
       input-processors = <&zip_xy_scaler MOUSE_SCALER_WARP>;
     };
     #endif
-    // Linux mouse layers (layers 55-59)
+    // Linux mouse layers
     #ifdef LAYER_MouseFine_Linux
     fine_linux {
       layers = <LAYER_MouseFine_Linux>;
@@ -301,7 +301,7 @@
       input-processors = <&zip_scroll_scaling_processor MOUSE_SCALER_WARP>;
     };
     #endif
-    // Linux mouse layers (layers 55-59)
+    // Linux mouse layers
     #ifdef LAYER_MouseFine_Linux
     fine_linux {
       layers = <LAYER_MouseFine_Linux>;
