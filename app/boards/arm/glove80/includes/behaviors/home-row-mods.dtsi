@@ -3198,7 +3198,8 @@ behaviors {
   };
   thumb_toggle: thumb_layer_toggle {
     compatible = "zmk,behavior-hold-tap";
-    flavor = THUMB_HOLDING_TYPE;
+    // Require a full hold so a quick Tab or Backspace chord cannot lock Mouse.
+    flavor = "tap-preferred";
     tapping-term-ms = <THUMB_HOLDING_TIME>;
     quick-tap-ms = <THUMB_REPEAT_DECAY>; // enable repeat
     #binding-cells = <2>;
