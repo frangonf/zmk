@@ -34,6 +34,35 @@ nix-build -A glove80_combined
 
 Emergency recovery is preserved through the Magic layer, which still exposes bootloader and reset access.
 
+## Mac mini M4 Bluetooth test
+
+On the original build (`e6f483a9`), single taps on different keys sometimes repeated for seconds. At other times input paused and recovered while macOS still showed the Glove80 as connected. A delayed keyboard report could explain both symptoms. If macOS last saw a key down, it can repeat that key until a later report clears it. We have no trace confirming the cause.
+
+[MoErgo's troubleshooting FAQ](https://docs.moergo.com/glove80-troubleshooting-faqs/) recommends trying the 1 Mbps Bluetooth mode on M4 Macs. The left half now sets `CONFIG_BT_CTLR_PHY_2M=n` in [glove80_lh_defconfig](app/boards/arm/glove80/glove80_lh_defconfig). This affects every host and the link between halves, regardless of the active layer. The right firmware and keymap are unchanged.
+
+### Get the firmware and keep a rollback copy
+
+Download and unzip the `glove80.uf2` artifact from the **Build Glove80 Firmware** Actions run for the PR commit. If the artifact is unavailable, build from the PR branch with Nix. The following commands run from the repository root and keep both images in the ignored `build/` directory.
+
+```bash
+mkdir -p build
+nix-build -A glove80_combined -o build/m4
+cp build/m4/glove80.uf2 build/m4.uf2
+
+# Rebuild the original firmware in a temporary directory without switching branches.
+baseline=$(mktemp -d)
+git archive e6f483a9 | tar -x -C "$baseline"
+nix-build "$baseline/default.nix" -A glove80_combined -o build/baseline
+cp build/baseline/glove80.uf2 build/baseline.uf2
+```
+
+### Test on the keyboard
+
+1. Keep the original UF2 available. Follow [MoErgo's flashing guide](https://docs.moergo.com/glove80-user-guide/customizing-key-layout/) and copy the same combined test UF2 to each boot volume, `GLV80LHBOOT` and `GLV80RHBOOT`, one at a time.
+2. Use the existing Mac Bluetooth profile for several normal typing sessions. Record any repeats or pauses, their duration, and which half was affected. During a pause, tap left Magic and check whether the status lights respond and the Mac profile stays white.
+3. If symptoms persist, connect the left half directly to the Mac with a USB data cable. On macOS QWERTY, hold left Magic for over 200 ms and tap the left Insert thumb key. Tap Magic alone to confirm the USB thumb is white. This bypasses host Bluetooth while keeping the wireless link between halves. To return to Bluetooth, hold Magic and tap the original profile thumb once.
+4. If the test build causes problems, flash the original combined UF2 to both halves. Compare under the same conditions before drawing conclusions.
+
 ## Architecture
 
 The live layout is a mirrored **64-layer** system:
