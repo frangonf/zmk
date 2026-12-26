@@ -1,12 +1,6 @@
 /*
  * Helper Macros and Layer Definitions for Glove80
  * Based on https://github.com/urob/zmk-helpers/
- *
- * UPDATED FOR MAGIC 8 (GACS/CAGS toggle):
- * - Removed unused base layouts (Enthium, Engrammer, Engram, Dvorak, Colemak, ColemakDH)
- * - Removed Gaming layer
- * - Added GACS-specific layers (25-38)
- * - Reorganized Linux layers to 39-63
  */
 
 #pragma once
@@ -38,56 +32,60 @@
         bindings = <&mo layer>, <&to layer>; \
 )
 
-/* ========================================================================
- * LAYER DEFINITIONS - QWERTY ONLY, 64-layer Magic 8 organization
- * ======================================================================== */
+/* Keep these IDs in glove80.keymap declaration order. */
 
-/* macOS CAGS layers (0-13) - Ctrl on pinky, Cmd on middle */
+/* macOS bases and shared typing layer */
 #define LAYER_QWERTY 0
-#define LAYER_Typing 1
-#define LAYER_LeftPinky 2
-#define LAYER_LeftRingy 3
-#define LAYER_LeftMiddy 4
-#define LAYER_LeftIndex 5
-#define LAYER_RightPinky 6
-#define LAYER_RightRingy 7
-#define LAYER_RightMiddy 8
-#define LAYER_RightIndex 9
-#define LAYER_Cursor 10
-#define LAYER_Number 11
-#define LAYER_Function 12
-#define LAYER_Symbol 13
+#define LAYER_QWERTY_GACS 1
+#define LAYER_Typing 2
 
-/* macOS SHARED layers (14-24) - Used by both CAGS and GACS */
-#define LAYER_Emoji 14
-#define LAYER_World 15
-#define LAYER_System 16
-#define LAYER_Mouse 17
-#define LAYER_MouseFine 18
-#define LAYER_MouseSlow 19
-#define LAYER_MouseFast 20
-#define LAYER_MouseWarp 21
-#define LAYER_Factory 22
-#define LAYER_Lower 23
-#define LAYER_Magic 24
+/* macOS CAGS finger layers */
+#define LAYER_LeftPinky 3
+#define LAYER_LeftRingy 4
+#define LAYER_LeftMiddy 5
+#define LAYER_LeftIndex 6
+#define LAYER_RightPinky 7
+#define LAYER_RightRingy 8
+#define LAYER_RightMiddy 9
+#define LAYER_RightIndex 10
 
-/* macOS GACS layers (25-38) - Cmd on pinky, Ctrl on middle */
-#define LAYER_QWERTY_GACS 25
-#define LAYER_Typing_GACS 26
-#define LAYER_LeftPinky_GACS 27
-#define LAYER_LeftRingy_GACS 28
-#define LAYER_LeftMiddy_GACS 29
-#define LAYER_LeftIndex_GACS 30
-#define LAYER_RightPinky_GACS 31
-#define LAYER_RightRingy_GACS 32
-#define LAYER_RightMiddy_GACS 33
-#define LAYER_RightIndex_GACS 34
-#define LAYER_Cursor_GACS 35
-#define LAYER_Number_GACS 36
-#define LAYER_Function_GACS 37
-#define LAYER_Symbol_GACS 38
+/* macOS GACS finger layers */
+#define LAYER_LeftPinky_GACS 11
+#define LAYER_LeftRingy_GACS 12
+#define LAYER_LeftMiddy_GACS 13
+#define LAYER_LeftIndex_GACS 14
+#define LAYER_RightPinky_GACS 15
+#define LAYER_RightRingy_GACS 16
+#define LAYER_RightMiddy_GACS 17
+#define LAYER_RightIndex_GACS 18
 
-/* Linux GACS layers (39-63) - Super on pinky, Ctrl on middle */
+/* macOS utility layers */
+#define LAYER_Cursor 19
+#define LAYER_Number 20
+#define LAYER_Function 21
+#define LAYER_Emoji 22
+#define LAYER_World 23
+#define LAYER_Symbol 24
+#define LAYER_System 25
+
+/* macOS utilities with GACS modifier positions */
+#define LAYER_Cursor_GACS 26
+#define LAYER_Number_GACS 27
+#define LAYER_Function_GACS 28
+#define LAYER_Symbol_GACS 29
+
+/* Shared mouse and special layers, with a separate GACS lock layer */
+#define LAYER_Mouse 30
+#define LAYER_MouseFine 31
+#define LAYER_MouseSlow 32
+#define LAYER_MouseFast 33
+#define LAYER_MouseWarp 34
+#define LAYER_Factory 35
+#define LAYER_Lower 36
+#define LAYER_Lower_GACS 37
+#define LAYER_Magic 38
+
+/* Linux */
 #define LAYER_QWERTY_Linux 39
 #define LAYER_Typing_Linux 40
 #define LAYER_LeftPinky_Linux 41
@@ -113,8 +111,3 @@
 #define LAYER_Factory_Linux 61
 #define LAYER_Lower_Linux 62
 #define LAYER_Magic_Linux 63
-
-/* Backward compatibility - keep old names as aliases where possible */
-#ifndef LAYER_Lower
-#define LAYER_Lower 23
-#endif

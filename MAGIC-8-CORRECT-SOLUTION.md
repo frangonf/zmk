@@ -1,3 +1,5 @@
+> **Historical design notes.** The layer numbers, generator scripts and verification claims below are obsolete. See the [current layer order](LAYER-ORGANIZATION.md), [shortcuts](MAGIC-8-USER-GUIDE.md) and [checks](VERIFICATION-REPORT.md).
+
 # Magic 8 Toggle: CORRECT Solution (Preserving Linux)
 
 ## Critical Discovery: Why Option 1 Was Wrong
